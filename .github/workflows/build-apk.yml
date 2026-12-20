@@ -15,7 +15,7 @@ jobs:
       - name: Unzip project
         run: |
           rm -rf build_src && mkdir build_src
-          unzip -o GougeAssistant-v1.3.5-wx8081.zip -d build_src
+          unzip -o GougeAssistant-v1.3.6-wx8081.zip -d build_src
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
