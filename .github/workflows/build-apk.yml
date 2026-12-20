@@ -1,0 +1,39 @@
+name: Build LSPosed APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: |
+          rm -rf build_src && mkdir build_src
+          unzip -o WeChatAssistant-v1.3.3-wx8081-auto.zip -d build_src
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        working-directory: build_src/WeChatAssistant
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WeChatAssistant-v1.3.3-debug
+          path: build_src/WeChatAssistant/app/build/outputs/apk/debug/*.apk
